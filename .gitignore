@@ -1,0 +1,24 @@
+# Secrets: never commit real keys (.env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Promptfoo temporary files
+node_modules/
+.promptfoo/
+
+# Logs and OS files
+*.log
+.DS_Store
+student_prompts.txt
+.vscode/
+# Note: reports/ is NOT ignored. Evaluation reports are kept on purpose.

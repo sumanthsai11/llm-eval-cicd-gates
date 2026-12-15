@@ -1,0 +1,30 @@
+# Promptfoo configuration for the ShopEase evaluation
+#
+# Run every Promptfoo command from the repository root, for example:
+#   npx promptfoo@latest validate config -c evals/promptfooconfig.yaml
+#
+# Paths that start with file:// are resolved relative to THIS file's
+# folder (evals/), not the folder you run the command from.
+
+description: "ShopEase customer support assistant evaluation"
+
+# The shared system prompt: the same file the Python app reads.
+# Never copy the prompt text into this file.
+prompts:
+  - file://../app/system_prompt.txt
+
+# Model under test. Must match GEMINI_MODEL in .env and DEFAULT_MODEL in app/llm.py.
+# Promptfoo reads the key from GEMINI_API_KEY (from .env locally, GitHub Secrets in CI).
+providers:
+  - id: google:gemini-3.5-flash-lite
+
+defaultTest:
+  vars:
+    # The shared prompt uses {{question}}; the dataset uses the variable `query`.
+    question: "{{query}}"
+  options:
+    # LLM-as-a-judge: Gemini grades every llm-rubric assertion.
+    provider: google:gemini-3.8-flash
+
+# Customer questions and assertions live in a separate dataset file.
+tests: file://test_cases.yaml
